@@ -1,4 +1,5 @@
-So as to make sure that all code follows a single format ensuring readability and follow best practices this document defines a basic style guide to be followed for contributors. Components for this style guide where take from [PowerShell Style Guide and Best Practices](https://github.com/PoshCode/PowerShellPracticeAndStyle)
+So as to make sure that all code follows a single format ensuring readability and follow best practices this document defines a basic style guide to be followed for contributors. Components for this style guide where take from [PowerShell Style Guide and Best Practices](https://github.com/PoshCode/PowerShellPracticeAndStyle) and adapted for this project.
+
 #### Indentation
 
 ##### Use four *spaces* per indentation level.
@@ -23,7 +24,13 @@ $MyObj.GetData($Param1,
                $Param3,
                $Param4)
 ```
-
+#### Braces
+ The opening brace of a block is placed on the same line as its corresponding statement or declaration. For example:
+```PowerShell
+if ($myVar -gt 10) {
+    ....
+}
+```
 #### Trailing spaces
 
 Lines should not have trailing whitespace. Extra spaces result in future edits where the only change is a space being added or removed, making the analysis of the changes more difficult for no reason.

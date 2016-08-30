@@ -2,41 +2,44 @@ So as to make sure that all code follows a single format ensuring readability an
 
 Table of Contents
 =================
+<!-- TOC -->
 
-        * [Indentation](#indentation)
-          * [Use four <em>spaces</em> per indentation level.](#use-four-spaces-per-indentation-level)
-        * [Braces](#braces)
-        * [Variable Naming](#variable-naming)
-        * [Trailing spaces](#trailing-spaces)
-        * [Spaces around parameters and operators](#spaces-around-parameters-and-operators)
-        * [Spaces around special characters](#spaces-around-special-characters)
-        * [Avoid using semicolons (;) at the end of each line.](#avoid-using-semicolons--at-the-end-of-each-line)
-      * [Functions](#functions)
-      * [Advanced Functions](#advanced-functions)
-        * [Always use CmdletBinding attribute.](#always-use-cmdletbinding-attribute)
-        * [Always have at least a process {} code block if any parameters takes values from the Pipeline.](#always-have-at-least-a-process--code-block-if-any-parameters-takes-values-from-the-pipeline)
-        * [Specify an OutputType attribute if the advanced function returns](#specify-an-outputtype-attribute-if-the-advanced-function-returns)
-        * [When a ParameterSetName is used in any of the parameters, always provide a](#when-a-parametersetname-is-used-in-any-of-the-parameters-always-provide-a)
-        * [When using advanced functions or scripts with CmdletBinding attribute avoid validating parameters in the body of the script when possible and use   parameter validation attributes instead.](#when-using-advanced-functions-or-scripts-with-cmdletbinding-attribute-avoid-validating-parameters-in-the-body-of-the-script-when-possible-and-use---parameter-validation-attributes-instead)
-      * [Documenting and Comments](#documenting-and-comments)
-        * [Block comments](#block-comments)
-        * [Inline comments](#inline-comments)
-        * [Documentation comments](#documentation-comments)
-          * [Location](#location)
-          * [Put Details in the Notes](#put-details-in-the-notes)
-          * [Describe The Function](#describe-the-function)
-          * [Document Each Parameter](#document-each-parameter)
-          * [Provide Usage Examples](#provide-usage-examples)
-      * [Write comment-based help](#write-comment-based-help)
-      * [Naming Conventions](#naming-conventions)
-        * [Use the full name of each command.](#use-the-full-name-of-each-command)
-        * [Use full parameter names.](#use-full-parameter-names)
-        * [Use full, explicit paths when possible.](#use-full-explicit-paths-when-possible)
-          * [Avoid the use of ~ to represent the home folder.](#avoid-the-use-of--to-represent-the-home-folder)
+- [Indentation](#indentation)
+    - [Use four *spaces* per indentation level.](#use-four-spaces-per-indentation-level)
+- [Braces](#braces)
+- [Variable Naming](#variable-naming)
+- [Spacing](#spacing)
+    - [Trailing spaces](#trailing-spaces)
+    - [Spaces around parameters and operators](#spaces-around-parameters-and-operators)
+    - [Spaces around special characters](#spaces-around-special-characters)
+            - [Avoid using semicolons (`;`) at the end of each line.](#avoid-using-semicolons-at-the-end-of-each-line)
+- [Functions](#functions)
+    - [Advanced Functions](#advanced-functions)
+    - [Specify an OutputType attribute if the advanced function returns](#specify-an-outputtype-attribute-if-the-advanced-function-returns)
+    - [When a ParameterSetName is used in any of the parameters, always provide a](#when-a-parametersetname-is-used-in-any-of-the-parameters-always-provide-a)
+    - [When using advanced functions or scripts with CmdletBinding attribute avoid validating parameters in the body of the script when possible and use   parameter validation attributes instead.](#when-using-advanced-functions-or-scripts-with-cmdletbinding-attribute-avoid-validating-parameters-in-the-body-of-the-script-when-possible-and-use-parameter-validation-attributes-instead)
+- [Documenting and Comments](#documenting-and-comments)
+    - [Block comments](#block-comments)
+    - [Inline comments](#inline-comments)
+    - [Documentation comments](#documentation-comments)
+        - [Location](#location)
+        - [Put Details in the Notes](#put-details-in-the-notes)
+        - [Describe The Function](#describe-the-function)
+        - [Document Each Parameter](#document-each-parameter)
+        - [Provide Usage Examples](#provide-usage-examples)
+        - [Write comment-based help](#write-comment-based-help)
+- [Naming Conventions](#naming-conventions)
+    - [Use the full name of each command.](#use-the-full-name-of-each-command)
+    - [Use full parameter names.](#use-full-parameter-names)
+    - [Use full, explicit paths when possible.](#use-full-explicit-paths-when-possible)
+    - [Avoid the use of `~` to represent the home folder.](#avoid-the-use-of-to-represent-the-home-folder)
 
-#### Indentation
+<!-- /TOC -->
 
-##### Use four *spaces* per indentation level.
+
+# Indentation
+
+## Use four *spaces* per indentation level.
 
 This is what PowerShell ISE does and understands, and it's the default for most code editors. As always, existing projects may have different standards, but for public code, please stick to 4 spaces, and the rest of us will try to do the same.
 
@@ -58,7 +61,7 @@ $MyObj.GetData($Param1,
                $Param3,
                $Param4)
 ```
-#### Braces
+# Braces
  The opening brace of a block is placed on the same line as its corresponding statement or declaration. For example:
 ```PowerShell
 if ($MyVar -gt 10) {
@@ -66,7 +69,7 @@ if ($MyVar -gt 10) {
 }
 ```
 
-#### Variable Naming
+# Variable Naming
 For this project PascalCase will be used for variable names:
 ```PowerShell
 # Yes
@@ -76,11 +79,12 @@ $VariableName
 $variableName
 $variable_name
 ```
-#### Trailing spaces
+# Spacing
+## Trailing spaces
 
 Lines should not have trailing whitespace. Extra spaces result in future edits where the only change is a space being added or removed, making the analysis of the changes more difficult for no reason.
 
-#### Spaces around parameters and operators
+## Spaces around parameters and operators
 
 You should us a single space around parameter names and operators, including comparison operators and math and assignment operators, even when the spaces are not necessary for PowerShell to correctly parse the code.
 
@@ -94,7 +98,7 @@ $variable=Get-Content $FilePath -Wai:($ReadCount-gt0) -First($ReadCount*5)
 $variable = Get-Content -Path $FilePath -Wait:($ReadCount -gt 0) -TotalCount ($ReadCount * 5)
 ```
 
-#### Spaces around special characters
+## Spaces around special characters
 
 White-space is (mostly) irrelevant to PowerShell, but its proper use is the key to writing easily readable code.
 
@@ -121,7 +125,7 @@ $Options = @{
     FontSize = 24
 }  
 ```
-### Functions
+# Functions
 
 Avoid using the `return` keyword in your functions. Just place the object variable on its own.
 
@@ -133,7 +137,7 @@ function MyFunction ($param1, $param2) {
 }
 ```
 
-### Advanced Functions
+## Advanced Functions
 
 For Advanced Functions and scripts use the format of **<verb-<noun>** for
   naming. For a list of approved verbs the cmdlet `Get-Verb` will list
@@ -202,11 +206,7 @@ function Get-USCitizenCapability {
 }
 ```
 
-#### Always use CmdletBinding attribute.
-
-#### Always have at least a `process {}` code block if any parameters takes values from the Pipeline.
-
-#### Specify an OutputType attribute if the advanced function returns
+## Specify an OutputType attribute if the advanced function returns
   an object or collection of objects. If the function returns different
   object types depending on the parameter set provide one per parameter set.
 
@@ -215,7 +215,7 @@ function Get-USCitizenCapability {
 [OutputType("<TypeNameString>", ParameterSetName="<Name>")]
 ```
 
-#### When a ParameterSetName is used in any of the parameters, always provide a
+## When a ParameterSetName is used in any of the parameters, always provide a
   DefaultParameterSetName in the CmdletBinding attribute.
 
 ```PowerShell
@@ -236,7 +236,7 @@ function Get-User {
 }
 ```
 
-#### When using advanced functions or scripts with CmdletBinding attribute avoid validating parameters in the body of the script when possible and use   parameter validation attributes instead.
+## When using advanced functions or scripts with CmdletBinding attribute avoid validating parameters in the body of the script when possible and use   parameter validation attributes instead.
 
   * **AllowNull** Validation Attribute
 
@@ -412,7 +412,7 @@ function Get-User {
   ```
 
 
-### Documenting and Comments
+# Documenting and Comments
 
 Comments that contradict the code are worse than no comments. Always make a priority of keeping the comments up-to-date when the code changes! 
 
@@ -431,7 +431,7 @@ $Margin = $Margin + 2
 
 ```
 
-#### Block comments
+## Block comments
 
 Don't go overboard with comments. Unless your code is particularly obscure, don't precede each line with a comment -- doing so breaks up the code and makes it harder to read.  Instead, write a single block comment.
 
@@ -452,7 +452,7 @@ If the block is particularly long (as in the case of documentation text) it is r
   #>
 ```
 
-#### Inline comments
+## Inline comments
 
 Comments on the same line as a statement can be distracting, but when they don't state the obvious, and particularly when you have several short lines of code which need explaining, they can be useful.
 
@@ -466,7 +466,7 @@ $Options = @{
 }
 ```
 
-#### Documentation comments
+## Documentation comments
 
 Comment-based help should be written in simple language.  
 
@@ -476,27 +476,27 @@ If you're writing in what is, for you, a foreign language, simpler words and sim
 
 Be complete, but be concise.
 
-##### Location
+### Location
 
 In order to ensure that the documentation stays with the function, documentation comments should be placed INSIDE the function, rather than above. To make it harder to forget to update them when changing a function, you should keep them at the top of the function, rather than at the bottom.
 
 Of course, that's not to say that putting them elsewhere is wrong -- but this is easier to do, and harder to forget to update.
 
-##### Put Details in the Notes
+### Put Details in the Notes
 
 If you want to provide detailed explanations about how your tool works, use the `Notes` section for that.
 
-##### Describe The Function
+### Describe The Function
 
 Every script function command should have at least a short statement describing it's function. That is the `Synopsis`.
 
-##### Document Each Parameter
+### Document Each Parameter
 
 Each parameter should be documented. To make it easier to keep the comments synchronized with changes to the parameters, the parameter documentation comments may _within_ the `param` block, directly above each parameter. 
 
 It is also possible to write `.Parameter` statements with the rest of the documentation comments, but they will be less likely to be left un-updated if you put them closer to the actual code they document.
 
-##### Provide Usage Examples
+### Provide Usage Examples
 
 Your help should always provide an example for each major use case. A 'usage example' is just an example of what you would type in to Powershell to run the script - you can even cut and paste one from the command line while you're testing your function.
 
@@ -572,11 +572,11 @@ Your help should be helpful. That is, if you've written a tool called `Get-LOBAp
 
 **Further information:** You can get more on the use of comment-based help by typing `help about_Comment_Based_Help` within Powershell.
 
-### Naming Conventions
+# Naming Conventions
 
 In general, prefer the use of full explicit names for commands and parameters rather than aliases or short forms. There are tools [Expand-Alias](https://github.com/PoshCode/ModuleBuilder/blob/master/ResolveAlias.psm1) for fixing many, but not all of these issues.
 
-#### Use the full name of each command.
+## Use the full name of each command.
 
 Every PowerShell scripter learns the actual command names, but different people learn and use different aliases (e.g.: ls for Linux users, dir for DOS users, gci ...).  In your shared scripts you should use the more universally known full command name. As a bonus, sites like GitHub will highlight commands properly when you use the full Verb-Noun name:
 
@@ -588,7 +588,7 @@ gwmi -Class win32_service
 Get-WmiObject -Class Win32_Service
 ```
 
-#### Use full parameter names. 
+## Use full parameter names. 
 
 Because there are so many commands in PowerShell, it's impossible for every scripter to know every command. Therefore it's useful to be explicit about your parameter names for the sake of readers who may be unfamiliar with the command you're using. This will also help you avoid bugs if a future change to the command alters the parameter sets.
 
@@ -600,7 +600,7 @@ Get-WmiObject win32_service name,state
 Get-WmiObject -Class win32_service -Property name,state
 ```
 
-#### Use full, explicit paths when possible.
+## Use full, explicit paths when possible.
 
 When writing scripts, it's really only safe to use `..` or `.` in a path if you have previously explicitly set the location (within the script), and even then you should beware of using relative paths when calling .Net methods or legacy/native applications, because they will use the `[Environment]::CurrentDirectory` rather than PowerShell's present working directory (`$PWD`). Because checking for these types of errors is tedious (and because they are easy to over-look) it's best to avoid using relative paths altogether, and instead, base your paths off of $PSScriptRoot (the folder your script is in) when necessary.
 
@@ -618,7 +618,7 @@ Get-Content (Join-Path $PSScriptRoot README.md)
 [System.IO.File]::ReadAllText("$PSScriptRoot\README.md")
 ```
 
-##### Avoid the use of `~` to represent the home folder. 
+## Avoid the use of `~` to represent the home folder. 
 
 The meaning of ~ is unfortunately dependent on the "current" provider at the time of execution. This isn't really a style issue, but it's an important rule for code you intend to share anyway. Instead, use `${Env:UserProfile}` or `(Get-PSProvider FileSystem).Home` ...
 

@@ -1,10 +1,370 @@
 So as to make sure that all code follows a single format ensuring readability and follow best practices this document defines a basic style guide to be followed for contributors. 
+#### Indentation
+
+##### Use four *spaces* per indentation level.
+
+This is what PowerShell ISE does and understands, and it's the default for most code editors. As always, existing projects may have different standards, but for public code, please stick to 4 spaces, and the rest of us will try to do the same.
+
+The 4-space rule is optional for continuation lines. Hanging indents (when indenting a wrapped command which was too long) may be indented more than one indentation level, or may even be indented an odd number of spaces to line up with a method call or parameter block.
+  
+```PowerShell
+
+# This is ok
+$MyObj.GetData(
+       $Param1,
+       $Param2,
+       $Param3,
+       $Param4
+    )
+   
+# This is better
+$MyObj.GetData($Param1,
+               $Param2,
+               $Param3,
+               $Param4)
+```
+
+#### Trailing spaces
+
+Lines should not have trailing whitespace. Extra spaces result in future edits where the only change is a space being added or removed, making the analysis of the changes more difficult for no reason.
+
+#### Spaces around parameters and operators
+
+You should us a single space around parameter names and operators, including comparison operators and math and assignment operators, even when the spaces are not necessary for PowerShell to correctly parse the code.
+
+One notable exception is when using semi-colons to pass values to switch parameters:
+
+```PowerShell
+# Do not write:
+$variable=Get-Content $FilePath -Wai:($ReadCount-gt0) -First($ReadCount*5)
+
+# Instead write:
+$variable = Get-Content -Path $FilePath -Wait:($ReadCount -gt 0) -TotalCount ($ReadCount * 5)
+```
+
+#### Spaces around special characters
+
+White-space is (mostly) irrelevant to PowerShell, but its proper use is the key to writing easily readable code.
+
+Use a single space after commas and semicolons, and around pairs of curly braces. 
+
+Avoid extra spaces inside parenthesis or square braces.  
+
+Nested expressions `$( ... )` and script blocks `{ ... }` should have a single space _inside_ them to make code stand out and be more readable.
+
+Nested expressions `$( ... )` and variable delimiters `${...}` inside strings do not need spaces _outside_, since that would become a part of the string.
+  
+
+#### Avoid using semicolons (`;`) at the end of each line.
+
+PowerShell will not complain about extra semicolons, but they are unecessary, and get in the way when code is being edited or copy-pasted. They also result in extra do-nothing edits in source control when someone finally decides to delete them.
+
+They are also unecessary when declaring hashtables if you are already putting each element on it's own line:
+
+```PowerShell
+# This is the preferred way to declare a hashtable if it must go past one line:
+$Options = @{
+    Margin = 2
+    Padding = 2
+    FontSize = 24
+}  
+```
+### Functions
+
+Avoid using the `return` keyword in your functions. Just place the object variable on its own.
+
+When declaring simple functions leave a space between the function name and the parameters.
+  
+```PowerShell
+function MyFunction ($param1, $param2) {
+    ...  
+}
+```
+
+### Advanced Functions
+
+For Advanced Functions and scripts use the format of **<verb-<noun>** for
+  naming. For a list of approved verbs the cmdlet `Get-Verb` will list
+  them. On the noun side it can be composed of more than one joined word
+  using Camel Case and only singular nouns.
+
+In Advanced Functions do not use the keyword `return` to return an object.
+
+In Advanced Functions you return objects inside the `Process {}` block 
+   and not in `Begin {}` or `End {}` since it defeats the advantage of the pipeline.
+
+```PowerShell
+# Bad
+function Get-USCitizenCapability {
+    [CmdletBinding()]
+    [OutputType([psobject])]
+    param (
+        [Parameter(Mandatory=$true,
+                   ValueFromPipelineByPropertyName=$true,
+                   Position=0)]
+        [int16]
+        $Age
+    )
+    process {
+        $Capabilities = @{
+            MilitaryService = $false
+            DrinkAlcohol = $false
+            Vote = $false
+        }
+        if ($Age -ge 18)
+        {
+            $Capabilities['MilitaryService'] = $true
+            $Capabilities['Vote'] = $true
+        }
+
+        $Obj = New-Object -Property $Capabilities -TypeName psobject
+    }
+    end { return $Obj }
+}
+  
+# Good
+function Get-USCitizenCapability {
+    [CmdletBinding()]
+    [OutputType([psobject])]
+    param(
+        [Parameter(Mandatory=$true,
+                   ValueFromPipelineByPropertyName=$true,
+                   Position=0)]
+        [int16]
+        $Age
+    )
+    process {
+        $Capabilities = @{
+            MilitaryService = $false
+            DrinkAlcohol = $false
+            Vote = $false
+        }
+
+        if ($Age -ge 18) {
+            $Capabilities['MilitaryService'] = $true
+            $Capabilities['Vote'] = $true
+        }
+
+        New-Object -Property $Capabilities -TypeName psobject
+    }
+}
+```
+
+#### Always use CmdletBinding attribute.
+
+#### Always have at least a `process {}` code block if any parameters takes values from the Pipeline.
+
+#### Specify an OutputType attribute if the advanced function returns
+  an object or collection of objects. If the function returns different
+  object types depending on the parameter set provide one per parameter set.
+
+```PowerShell
+[OutputType([<TypeLiteral>], ParameterSetName="<Name>")]
+[OutputType("<TypeNameString>", ParameterSetName="<Name>")]
+```
+
+#### When a ParameterSetName is used in any of the parameters, always provide a
+  DefaultParameterSetName in the CmdletBinding attribute.
+
+```PowerShell
+function Get-User {
+    [CmdletBinding(DefaultParameterSetName="ID")]
+    [OutputType("System.Int32", ParameterSetName="ID")]
+    [OutputType([String], ParameterSetName="Name")]
+    param (      
+        [parameter(Mandatory=$true, ParameterSetName="ID")]
+        [Int[]]
+        $UserID,
+
+        [parameter(Mandatory=$true, ParameterSetName="Name")]
+        [String[]]
+        $UserName
+    )     
+    <# function body #>
+}
+```
+
+#### When using advanced functions or scripts with CmdletBinding attribute avoid validating parameters in the body of the script when possible and use   parameter validation attributes instead.
+
+  * **AllowNull** Validation Attribute
+
+  The AllowNull attribute allows the value of a mandatory parameter to be null ($null).
+
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [AllowNull()]
+      [String]
+      $ComputerName
+  ) 
+  ```
+
+  * **AllowEmptyString** Validation Attribute
+
+  The AllowEmptyString attribute allows the value of a mandatory parameter to be an empty string ("").
+
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [AllowEmptyString()]
+      [String]
+      $ComputerName
+  ) 
+  ```
+
+  * **AllowEmptyCollection** Validation Attribute
+
+  The AllowEmptyCollection attribute allows the value of a mandatory parameter to be an empty collection (@()).
+
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [AllowEmptyCollection()]
+      [String[]]
+      $ComputerName
+  ) 
+  ```
+
+  * **ValidateCount** Validation Attribute
+
+  The ValidateCount attribute specifies the minimum and maximum number
+  of parameter values that a parameter accepts. Windows PowerShell
+  generates an error if the number of parameter values in the command that
+  calls the function is outside that range. 
+
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [ValidateCount(1,5)]
+      [String[]]
+      $ComputerName
+  ) 
+  ```
+
+  * **ValidateLength** Validation Attribute
+
+  The ValidateLength attribute specifies the minimum and maximum number 
+  of characters in a parameter or variable value. Windows PowerShell generates an
+  error if the length of a value specified for a parameter or a variable
+  is outside of the range.
+
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [ValidateLength(1,10)]
+      [String[]]
+      $ComputerName
+  ) 
+  ```
+
+  * **ValidatePattern** Validation Attribute
+
+  The ValidatePattern attribute specifies a regular expression that
+  is compared to the parameter or variable value. Windows PowerShell generates
+  an error if the value does not match the regular expression 
+  pattern. 
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [ValidatePattern("[0-9][0-9][0-9][0-9]")]
+      [String[]]
+      $ComputerName
+  ) 
+  ```
+
+  * **ValidateRange** Validation Attribute
+
+  The ValidateRange attribute specifies a numeric range for each
+  parameter or variable value. Windows PowerShell generates an error
+  if any value is outside that range. 
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [ValidateRange(0,10)]
+      [Int]
+      $Attempts
+  ) 
+  ```
+
+  * **ValidateScript** Validation Attribute
+
+  The ValidateScript attribute specifies a script that is used 
+  to validate a parameter or variable value. Windows PowerShell
+  pipes the value to the script, and generates an error if the
+  script returns "false" or if the script throws an exception.
+
+  When you use the ValidateScript attribute, the value
+  that is being validated is mapped to the $_ variable. You can
+  use the $_ variable to refer to the value in the script.
+
+  ```PowerShell
+  param (
+      [Parameter()]
+      [ValidateScript({$_ -ge (get-date)})]
+      [DateTime]
+      $EventDate
+  ) 
+  ```
+
+  * **ValidateSet** Attribute
+
+  The ValidateSet attribute specifies a set of valid values for a 
+  parameter or variable. Windows PowerShell generates an error if a
+  parameter or variable value does not match a value in the set. In
+  the following example, the value of the Detail parameter can only
+  be "Low," "Average," or "High."
+
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [ValidateSet("Low", "Average", "High")]
+      [String[]]
+      $Detail
+  ) 
+  ```
+
+  * **ValidateNotNull** Validation Attribute
+
+  The ValidateNotNull attribute specifies that the parameter
+  value cannot be null ($null). Windows PowerShell generates an
+  error if the parameter value is null. 
+
+  The ValidateNotNull attribute is designed to be used when the
+  type of the parameter value is not specified or when the specified
+  type will accept a value of Null. (If you specify a type that will
+  not accept a null value, such as a string, the null value will be
+  rejected without the ValidateNotNull attribute, because it does not
+  match the specified type.)  
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [ValidateNotNull()]
+      $ID
+  ) 
+  ```
+
+  * **ValidateNotNullOrEmpty** Validation Attribute
+
+  The ValidateNotNullOrEmpty attribute specifies that the parameter 
+  value cannot be null ($null) and cannot be an empty string ("").
+  Windows PowerShell generates an error if the parameter is used in 
+  a function call, but its value is null, an empty string, or an empty
+  array.   
+  ```PowerShell
+  param (
+      [Parameter(Mandatory=$true)]
+      [ValidateNotNullOrEmpty()]
+      [String[]]
+      $UserName
+  )
+  ```
+
 
 ### Documenting and Comments
 
 Comments that contradict the code are worse than no comments. Always make a priority of keeping the comments up-to-date when the code changes! 
 
-Comments should be in English, and should be complete sentences. If the comment is short, the period at the end can be ommited.  
+Comments should be in English, and should be complete sentences. If the comment is short, the period at the end can be omitted.  
 
 Remember that comments should serve to your reasoning and decision-making, not attempt to explain what a command does. With the exception of regular expressions, well-written PowerShell can be pretty self-explanatory.
 

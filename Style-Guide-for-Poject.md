@@ -27,9 +27,20 @@ $MyObj.GetData($Param1,
 #### Braces
  The opening brace of a block is placed on the same line as its corresponding statement or declaration. For example:
 ```PowerShell
-if ($myVar -gt 10) {
+if ($MyVar -gt 10) {
     ....
 }
+```
+
+#### Variable Naming
+For this project PascalCase will be used for variable names:
+```PowerShell
+# Yes
+$VariableName
+
+# No
+$variableName
+$variable_name
 ```
 #### Trailing spaces
 

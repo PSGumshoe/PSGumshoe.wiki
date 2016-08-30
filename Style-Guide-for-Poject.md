@@ -1,4 +1,4 @@
-So as to make sure that all code follows a single format ensuring readability and follow best practices this document defines a basic style guide to be followed for contributors. 
+So as to make sure that all code follows a single format ensuring readability and follow best practices this document defines a basic style guide to be followed for contributors. Components for this style guide where take from [PowerShell Style Guide and Best Practices](https://github.com/PoshCode/PowerShellPracticeAndStyle)
 #### Indentation
 
 ##### Use four *spaces* per indentation level.

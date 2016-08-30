@@ -115,9 +115,9 @@ function Test-Help {
 
 
 
-### DOC-01 Write comment-based help
+### Write comment-based help
 
-You should always write comment-based help in your scripts and functions.
+You should always write comment-based help in your scripts and functions. At the moment we are not working on other language other than US English in the future once the project it is in a stable position we will work on updatable help and add multi language support.
 
 Comment-based help is formatted as follows:
 

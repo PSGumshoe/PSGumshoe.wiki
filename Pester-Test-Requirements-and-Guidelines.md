@@ -1,0 +1,1 @@
+Guidelines for the type of pester tests required.

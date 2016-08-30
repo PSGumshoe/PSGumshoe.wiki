@@ -1,5 +1,39 @@
 So as to make sure that all code follows a single format ensuring readability and follow best practices this document defines a basic style guide to be followed for contributors. Components for this style guide where take from [PowerShell Style Guide and Best Practices](https://github.com/PoshCode/PowerShellPracticeAndStyle) and adapted for this project.
 
+Table of Contents
+=================
+
+        * [Indentation](#indentation)
+          * [Use four <em>spaces</em> per indentation level.](#use-four-spaces-per-indentation-level)
+        * [Braces](#braces)
+        * [Variable Naming](#variable-naming)
+        * [Trailing spaces](#trailing-spaces)
+        * [Spaces around parameters and operators](#spaces-around-parameters-and-operators)
+        * [Spaces around special characters](#spaces-around-special-characters)
+        * [Avoid using semicolons (;) at the end of each line.](#avoid-using-semicolons--at-the-end-of-each-line)
+      * [Functions](#functions)
+      * [Advanced Functions](#advanced-functions)
+        * [Always use CmdletBinding attribute.](#always-use-cmdletbinding-attribute)
+        * [Always have at least a process {} code block if any parameters takes values from the Pipeline.](#always-have-at-least-a-process--code-block-if-any-parameters-takes-values-from-the-pipeline)
+        * [Specify an OutputType attribute if the advanced function returns](#specify-an-outputtype-attribute-if-the-advanced-function-returns)
+        * [When a ParameterSetName is used in any of the parameters, always provide a](#when-a-parametersetname-is-used-in-any-of-the-parameters-always-provide-a)
+        * [When using advanced functions or scripts with CmdletBinding attribute avoid validating parameters in the body of the script when possible and use   parameter validation attributes instead.](#when-using-advanced-functions-or-scripts-with-cmdletbinding-attribute-avoid-validating-parameters-in-the-body-of-the-script-when-possible-and-use---parameter-validation-attributes-instead)
+      * [Documenting and Comments](#documenting-and-comments)
+        * [Block comments](#block-comments)
+        * [Inline comments](#inline-comments)
+        * [Documentation comments](#documentation-comments)
+          * [Location](#location)
+          * [Put Details in the Notes](#put-details-in-the-notes)
+          * [Describe The Function](#describe-the-function)
+          * [Document Each Parameter](#document-each-parameter)
+          * [Provide Usage Examples](#provide-usage-examples)
+      * [Write comment-based help](#write-comment-based-help)
+      * [Naming Conventions](#naming-conventions)
+        * [Use the full name of each command.](#use-the-full-name-of-each-command)
+        * [Use full parameter names.](#use-full-parameter-names)
+        * [Use full, explicit paths when possible.](#use-full-explicit-paths-when-possible)
+          * [Avoid the use of ~ to represent the home folder.](#avoid-the-use-of--to-represent-the-home-folder)
+
 #### Indentation
 
 ##### Use four *spaces* per indentation level.

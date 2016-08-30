@@ -1,4 +1,5 @@
 Welcome to the PSGumshoe wiki!
+## Index 
 
 ## Capabilities
 

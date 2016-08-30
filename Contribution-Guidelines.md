@@ -1,0 +1,1 @@
+Guidelines on style guide, supported versions of windows, protocol to use.
